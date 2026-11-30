@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Margarida · Catálogo</title>
+<meta name="description" content="Moda feminina com peças escolhidas uma a uma, na Tijuca.">
+<meta name="theme-color" content="#a3134f">
+<meta property="og:title" content="Ateliê Margarida · Catálogo">
+<meta property="og:description" content="Moda feminina com peças escolhidas uma a uma, na Tijuca.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23a3134f%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2241%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--fundo:#ffffff;--tinta:#161214;--suave:#6e6468;--linha:#eee6e9;--realce:#faf4f6;--cartao:#ffffff;--aviso:#fff4e5;--sobre-aviso:#7a4300;--erro:#c92a2a;--cor:#a3134f;--acento:#ffd5e5;--sobre-acento:#5c0a2b;--foco:#a3134f;--botao:#a3134f;--sobre-cor:#ffffff;--sobre-botao:#ffffff;--titulo:'Bodoni Moda', Didot, Georgia, serif;--texto:'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;--peso-titulo:700;--raio:16px;color-scheme:light}
+/* VOICE   cotidiano: a vitrine do negócio do bairro, rápida de usar no celular
+   IDEA    o balcão da casa: faixa com a cara do negócio e a lista logo abaixo
+   PICTURE ilustração do tema na faixa do topo (cerca de 30% da primeira tela)
+   COLOUR  cor da casa na faixa e nos botões, fundo limpo, um acento para selos
+   TYPE    fonte de título do tema + fonte de texto legível
+   LAYOUT  faixa, categorias fixas, lista ou grade de produtos, sacola no rodapé */
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--texto);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.demo{background:var(--tinta);color:var(--fundo);font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
+.demo a{color:inherit;font-weight:700}
+
+.topo{background:var(--cor);color:var(--sobre-cor);overflow:hidden}
+.topo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,34%);gap:12px 20px;align-items:end;min-height:clamp(232px,34vh,340px);padding-top:28px}
+.marca{align-self:center;padding-bottom:26px}
+.logo{width:56px;height:56px;border-radius:50%;background:var(--sobre-cor);color:var(--cor);display:grid;place-items:center;font:800 20px/1 var(--titulo);margin-bottom:14px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font:var(--peso-titulo) clamp(30px,6.4vw,54px)/1.03 var(--titulo);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.slogan{margin:0 0 14px;font-size:16px;max-width:36ch;opacity:.94}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:rgba(0,0,0,.2);padding:6px 12px;border-radius:999px}
+.status:empty{display:none}
+.status i{width:8px;height:8px;border-radius:50%;background:#7ee08a;flex:none}
+.status.fechado i{background:#ffb0a3}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-claro{background:var(--sobre-cor);color:var(--cor)}
+.btn-linha{background:transparent;color:var(--sobre-cor);box-shadow:inset 0 0 0 1.5px currentColor}
+.arte{align-self:end;justify-self:end;width:100%;max-width:300px}
+.arte svg{width:100%;height:auto;display:block}
+
+.cats{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.cats .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+.cats nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.cats nav::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--realce);color:var(--tinta);white-space:nowrap}
+.cats a.ativo{background:var(--tinta);color:var(--fundo)}
+.busca{position:relative;flex:0 0 auto}
+.busca input{width:44px;height:40px;border-radius:999px;border:1.5px solid var(--linha);background:var(--cartao) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px 50%/18px;padding:0 12px 0 36px;font-size:16px;transition:width .2s}
+.busca input:focus,.busca input:not(:placeholder-shown){width:min(220px,46vw)}
+.nada{display:none;color:var(--suave);padding:24px 0}
+.nada.on{display:block}
+
+main{padding-bottom:12px}
+.secao{padding-top:30px}
+.secao[hidden]{display:none}
+.secao h2{font:var(--peso-titulo) 25px/1.1 var(--titulo);letter-spacing:-.01em;margin:0 0 4px}
+.secao .nota{color:var(--suave);font-size:14.5px;margin:0 0 10px}
+
+.lista .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.item[hidden],.produto[hidden]{display:none}
+.item h3,.produto h3{font-size:17px;line-height:1.3;font-weight:650;margin:0}
+.desc{color:var(--suave);font-size:14.5px;margin:4px 0 0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+.preco{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.preco small{font-weight:500;color:var(--suave);font-size:13px}
+.dur{font-size:14px;color:var(--suave);white-space:nowrap}
+.selo{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.5;background:var(--acento);color:var(--sobre-acento);padding:1px 8px;border-radius:6px}
+.lado{display:grid;justify-items:end;align-content:start;gap:10px}
+.mini{width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--realce)}
+.mini img{width:100%;height:100%;object-fit:cover}
+
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+@media(min-width:720px){.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}}
+@media(min-width:1000px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.produto{display:flex;flex-direction:column;gap:6px}
+.produto .foto{position:relative;aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden;background:var(--realce);margin-bottom:4px}
+.produto .foto img{width:100%;height:100%;object-fit:cover}
+.produto .foto .selo{position:absolute;left:8px;top:8px}
+.produto .desc{font-size:13.5px}
+
+.opcoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.op{min-width:40px;min-height:38px;padding:0 10px;border-radius:10px;border:1.5px solid var(--linha);background:var(--cartao);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.op small{font-weight:500;color:var(--suave)}
+.op[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
+.op[aria-pressed=true] small{color:inherit}
+.op:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.acao{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.lado .acao{margin-top:0}
+.add{min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--botao);color:var(--sobre-botao);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.add.ok{background:var(--tinta);color:var(--fundo)}
+.stepper{display:inline-flex;align-items:center;background:var(--realce);border-radius:999px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:0;background:transparent;font-size:21px;font-weight:700;line-height:1;cursor:pointer}
+.stepper output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.dica{font-size:13px;color:var(--suave)}
+.dica.erro{color:var(--erro);font-weight:600}
+.esgotado{font-size:14px;font-weight:700;color:var(--suave)}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px max(16px,4vw) calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--fundo) 34%);transform:translateY(120%);transition:transform .25s ease}
+.barra.on{transform:none}
+.barra button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:0 20px;border:0;border-radius:18px;background:var(--botao);color:var(--sobre-botao);font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.barra b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;max-height:min(92vh,900px);border-radius:22px 22px 0 0;margin:auto auto 0;background:var(--fundo);color:var(--tinta)}
+@media(min-width:720px){dialog{border-radius:22px;margin:auto}}
+dialog::backdrop{background:rgba(10,10,12,.5)}
+.sheet{display:flex;flex-direction:column;max-height:min(92vh,900px)}
+.sheet header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linha)}
+.sheet header h2{font:var(--peso-titulo) 22px/1.1 var(--titulo);margin:0}
+.fechar{width:44px;height:44px;border-radius:50%;border:0;background:var(--realce);font-size:22px;line-height:1;cursor:pointer}
+.corpo{overflow:auto;padding:4px 20px 18px;overscroll-behavior:contain}
+.linha-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-s .nome{font-weight:600}
+.linha-s .valor{grid-column:2;grid-row:1;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.linha-s .stepper{grid-column:1;justify-self:start}
+.campo{display:grid;gap:6px;margin-top:16px}
+.campo>label,.campo legend{font-size:14px;font-weight:650;padding:0}
+fieldset.campo{border:0;margin-left:0;margin-right:0;padding:0}
+.campo input,.campo select,.campo textarea{width:100%;font-size:16px;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--cartao)}
+.campo textarea{min-height:76px;resize:vertical}
+.campo input[aria-invalid=true]{border-color:var(--erro)}
+.escolhas{display:flex;flex-wrap:wrap;gap:8px}
+.escolhas label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha);font-weight:600;font-size:15px;cursor:pointer}
+.escolhas label small{font-weight:500;color:var(--suave)}
+.escolhas input{accent-color:var(--tinta);width:18px;height:18px;margin:0}
+.escolhas label:has(input:checked){border-color:var(--tinta)}
+.totais{margin-top:18px;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.totais div{display:flex;justify-content:space-between;gap:12px}
+.totais .total{font-weight:800;font-size:19px;margin-top:4px}
+.aviso{background:var(--aviso);color:var(--sobre-aviso);padding:10px 12px;border-radius:12px;font-size:14px;margin-top:14px}
+.aviso:empty{display:none}
+.sheet footer{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linha)}
+.enviar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:16px;background:#1f9d55;color:#fff;font-weight:800;font-size:16.5px;text-decoration:none;cursor:pointer}
+.enviar svg{width:22px;height:22px}
+.enviar[aria-disabled=true]{opacity:.55}
+.vazio{color:var(--suave);padding:20px 0}
+pre.previa{white-space:pre-wrap;overflow-wrap:anywhere;background:#e7f6e9;color:#14301d;border-radius:14px 14px 14px 4px;padding:14px;font:14.5px/1.5 var(--texto);margin:12px 0 0}
+
+.rodape{background:var(--realce);margin-top:44px;padding:34px 0 130px}
+.rodape .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.rodape h2{font:var(--peso-titulo) 20px/1.1 var(--titulo);margin:0 0 10px}
+.rodape p{margin:0 0 8px}
+.horarios table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.horarios td{padding:3px 18px 3px 0;vertical-align:top}
+.horarios tr.hoje td{font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--fundo);text-decoration:none;font-weight:600;font-size:15px}
+.credito{grid-column:1/-1;font-size:13.5px;color:var(--suave);margin:0}
+.credito a{font-weight:600}
+
+@media(min-width:900px){.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+@media(max-width:520px){
+  .topo .wrap{grid-template-columns:minmax(0,1fr) minmax(84px,27%);padding-top:22px}
+  .status{font-size:13.5px}
+  .marca{padding-bottom:20px}
+  .acoes .btn{padding:0 13px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.barra,.cats,.demo,dialog{display:none!important}}
+.remover{border:0;background:none;color:var(--suave);text-decoration:underline;min-height:44px;padding:0;font-size:14px;cursor:pointer;justify-self:start}
+button.enviar{border:0}
+</style>
+
+</head>
+<body>
+<div class="demo">Demonstração com negócio fictício. Quer um assim para o seu negócio? <a href="../index.html">Veja como funciona</a></div><header class="topo"><div class="wrap"><div class="marca"><div class="logo" aria-hidden="true">AM</div><h1>Ateliê Margarida</h1><p class="slogan">Moda feminina com peças escolhidas uma a uma, na Tijuca.</p><p class="status" id="status" aria-live="polite"></p><div class="acoes"><a class="btn btn-claro" href="https://wa.me/5521973933315?text=Ol%C3%A1%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg>WhatsApp</a><a class="btn btn-linha" href="#rodape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a></div></div><div class="arte" aria-hidden="true"><svg viewBox="0 0 260 230" xmlns="http://www.w3.org/2000/svg" role="presentation">
+  <circle cx="134" cy="132" r="100" fill="#ffffff" opacity=".1"/>
+  <ellipse cx="132" cy="224" rx="112" ry="5" fill="#000" opacity=".18"/>
+  <rect x="16" y="30" width="5" height="196" rx="2" fill="#ffffff" opacity=".5"/>
+  <rect x="239" y="30" width="5" height="196" rx="2" fill="#ffffff" opacity=".5"/>
+  <rect x="12" y="26" width="236" height="7" rx="3.5" fill="#ffffff"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M74 33v9M51 58l23-16 23 16z"/>
+    <path d="M140 33v9M117 58l23-16 23 16z"/>
+    <path d="M206 33v9M186 56l20-14 20 14z"/>
+  </g>
+  <path d="M61 58h6l4 10h8l4-10h6l5 36 24 114H32l24-114z" fill="#ffd3e2"/>
+  <path d="M56 94h42" stroke="#f2a2c0" stroke-width="5"/>
+  <path d="M66 100l-14 104M77 100v104M88 100l14 104" stroke="#f2a2c0" stroke-width="2" opacity=".7"/>
+  <path d="M118 58l14-4 8 10 8-10 14 4 22 30-12 9-8-11v100h-48V86l-8 11-12-9z" fill="#ffffff"/>
+  <path d="M132 54l8 10 8-10" fill="none" stroke="#e8dcd4" stroke-width="2.5"/>
+  <path d="M140 66v110" stroke="#e8dcd4" stroke-width="2"/>
+  <g fill="#d9cfc8"><circle cx="140" cy="82" r="2.6"/><circle cx="140" cy="104" r="2.6"/><circle cx="140" cy="126" r="2.6"/><circle cx="140" cy="148" r="2.6"/></g>
+  <path d="M186 58h40l6 150h-22l-4-104-4 104h-22z" fill="#1c1c1e"/>
+  <rect x="186" y="58" width="40" height="9" fill="#000" opacity=".35"/>
+</svg>
+</div></div></header><div class="cats"><div class="wrap"><nav aria-label="Categorias"><a href="#cat-vestidos">Vestidos</a><a href="#cat-blusas-e-camisas">Blusas e camisas</a><a href="#cat-calcas-e-saias">Calças e saias</a><a href="#cat-acessorios">Acessórios</a></nav><div class="busca"><label class="sr" for="busca">Buscar</label><input id="busca" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search"></div></div></div><main class="wrap"><section class="secao" id="cat-vestidos"><h2>Vestidos</h2><div class="grade"><article class="produto" data-id="c0i0" data-busca="vestido midi vinho viscose com caimento leve e alca regulavel. vestidos"><div class="foto"><img src="fotos/vestido-midi.svg" alt="Vestido Midi Vinho" loading="lazy" width="800" height="1000"><span class="selo">Mais vendido</span></div><h3>Vestido Midi Vinho</h3><p class="desc">Viscose com caimento leve e alça regulável.</p><div class="meta"><span class="preco" data-preco>R$ 189,90</span></div><div class="opcoes" role="group" aria-label="Tamanho"><button type="button" class="op" data-op="0" aria-pressed="false">P</button><button type="button" class="op" data-op="1" aria-pressed="false">M</button><button type="button" class="op" data-op="2" aria-pressed="false" disabled>G</button></div><div class="acao" data-acao></div></article></div></section><section class="secao" id="cat-blusas-e-camisas"><h2>Blusas e camisas</h2><div class="grade"><article class="produto" data-id="c1i0" data-busca="blusa de alca off-white malha canelada que nao amassa. blusas e camisas"><div class="foto"><img src="fotos/blusa-alca.svg" alt="Blusa de Alça Off-white" loading="lazy" width="800" height="1000"></div><h3>Blusa de Alça Off-white</h3><p class="desc">Malha canelada que não amassa.</p><div class="meta"><span class="preco" data-preco>R$ 99,90</span></div><div class="opcoes" role="group" aria-label="Tamanho"><button type="button" class="op" data-op="0" aria-pressed="false">PP</button><button type="button" class="op" data-op="1" aria-pressed="false">P</button><button type="button" class="op" data-op="2" aria-pressed="false">M</button><button type="button" class="op" data-op="3" aria-pressed="false">G</button></div><div class="acao" data-acao></div></article><article class="produto" data-id="c1i1" data-busca="camisa de linho azul linho com elastano, manga longa. blusas e camisas"><div class="foto"><img src="fotos/camisa-linho.svg" alt="Camisa de Linho Azul" loading="lazy" width="800" height="1000"><span class="selo">Novo</span></div><h3>Camisa de Linho Azul</h3><p class="desc">Linho com elastano, manga longa.</p><div class="meta"><span class="preco" data-preco>R$ 149,90</span></div><div class="opcoes" role="group" aria-label="Tamanho"><button type="button" class="op" data-op="0" aria-pressed="false">P</button><button type="button" class="op" data-op="1" aria-pressed="false">M</button><button type="button" class="op" data-op="2" aria-pressed="false">G</button><button type="button" class="op" data-op="3" aria-pressed="false">GG</button></div><div class="acao" data-acao></div></article></div></section><section class="secao" id="cat-calcas-e-saias"><h2>Calças e saias</h2><div class="grade"><article class="produto" data-id="c2i0" data-busca="calca pantalona preta cintura alta com bolsos laterais. calcas e saias"><div class="foto"><img src="fotos/calca-pantalona.svg" alt="Calça Pantalona Preta" loading="lazy" width="800" height="1000"></div><h3>Calça Pantalona Preta</h3><p class="desc">Cintura alta com bolsos laterais.</p><div class="meta"><span class="preco" data-preco>R$ 159,90</span></div><div class="opcoes" role="group" aria-label="Tamanho"><button type="button" class="op" data-op="0" aria-pressed="false">36</button><button type="button" class="op" data-op="1" aria-pressed="false">38</button><button type="button" class="op" data-op="2" aria-pressed="false">40</button><button type="button" class="op" data-op="3" aria-pressed="false">42</button><button type="button" class="op" data-op="4" aria-pressed="false" disabled>44</button></div><div class="acao" data-acao></div></article><article class="produto" data-id="c2i1" data-busca="saia plissada oliva comprimento midi, cos com elastico. calcas e saias"><div class="foto"><img src="fotos/saia-plissada.svg" alt="Saia Plissada Oliva" loading="lazy" width="800" height="1000"></div><h3>Saia Plissada Oliva</h3><p class="desc">Comprimento midi, cós com elástico.</p><div class="meta"><span class="preco" data-preco>R$ 129,90</span></div><div class="opcoes" role="group" aria-label="Tamanho"><button type="button" class="op" data-op="0" aria-pressed="false">P</button><button type="button" class="op" data-op="1" aria-pressed="false">M</button><button type="button" class="op" data-op="2" aria-pressed="false">G</button></div><div class="acao" data-acao></div></article></div></section><section class="secao" id="cat-acessorios"><h2>Acessórios</h2><div class="grade"><article class="produto" data-id="c3i0" data-busca="bolsa de palha alca de couro sintetico, 30 22 cm. acessorios"><div class="foto"><img src="fotos/bolsa-palha.svg" alt="Bolsa de Palha" loading="lazy" width="800" height="1000"></div><h3>Bolsa de Palha</h3><p class="desc">Alça de couro sintético, 30 × 22 cm.</p><div class="meta"><span class="preco" data-preco>R$ 129,90</span></div><div class="acao" data-acao></div></article></div></section><p class="nada" id="nada">Nada encontrado. Tente outra palavra.</p></main><footer class="rodape" id="rodape"><div class="wrap"><div class="horarios"><h2>Horários</h2><table><tr data-dia="seg"><td>Segunda</td><td>10:00 às 19:00</td></tr><tr data-dia="ter"><td>Terça</td><td>10:00 às 19:00</td></tr><tr data-dia="qua"><td>Quarta</td><td>10:00 às 19:00</td></tr><tr data-dia="qui"><td>Quinta</td><td>10:00 às 19:00</td></tr><tr data-dia="sex"><td>Sexta</td><td>10:00 às 19:00</td></tr><tr data-dia="sab"><td>Sábado</td><td>10:00 às 16:00</td></tr><tr data-dia="dom"><td>Domingo</td><td>Fechado</td></tr></table></div><div><h2>Ateliê Margarida</h2><p>Rua Exemplo, 123 · Tijuca</p></div><p class="credito">Site feito por <a href="https://wa.me/5521973933315?text=Ol%C3%A1%2C%20Davi%21%20Vi%20um%20site%20que%20voc%C3%AA%20fez%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Davi Ricardo</a>.</p></div></footer><div class="barra" id="barra"><button type="button"><span id="barra-n"></span><b id="barra-t"></b></button></div><dialog id="sacola" aria-labelledby="sacola-titulo"><div class="sheet"><header><h2 id="sacola-titulo">Sua sacola</h2><button type="button" class="fechar" data-fechar aria-label="Fechar">×</button></header><div class="corpo"><div id="linhas"></div><form id="form" novalidate><div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div><fieldset class="campo"><legend>Como você quer receber?</legend><div class="escolhas"><label><input type="radio" name="entrega" value="0" checked> Retirada na loja <small>grátis</small></label><label><input type="radio" name="entrega" value="1"> Motoboy na Zona Norte <small>R$ 15,00</small></label><label><input type="radio" name="entrega" value="2"> Correios <small>a combinar</small></label></div></fieldset><div class="campo" id="campo-endereco" hidden><label for="f-endereco">Endereço de entrega</label><textarea id="f-endereco" name="endereco" autocomplete="street-address" placeholder="Rua, número, complemento e bairro" required></textarea></div><div class="campo"><label for="f-pagamento">Forma de pagamento</label><select id="f-pagamento" name="pagamento" required><option value="">Escolha</option><option>Pix</option><option>Cartão de crédito em até 3x</option><option>Dinheiro</option></select></div><div class="campo" id="campo-troco" hidden><label for="f-troco">Troco para quanto? (opcional)</label><input id="f-troco" name="troco" inputmode="decimal" placeholder="Ex.: R$ 100"></div><div class="campo"><label for="f-obs">Observação (opcional)</label><textarea id="f-obs" name="obs" placeholder="Ex.: sem cebola, troca de cor, ponto da carne"></textarea></div></form><div class="totais" id="totais"></div><p class="aviso" id="aviso" aria-live="polite"></p></div><footer><a class="enviar" id="enviar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg>Enviar pedido no WhatsApp</a></footer></div></dialog><dialog id="previa" aria-labelledby="previa-titulo"><div class="sheet"><header><h2 id="previa-titulo">Assim o pedido chega no WhatsApp</h2><button type="button" class="fechar" data-fechar aria-label="Fechar">×</button></header><div class="corpo"><pre class="previa" id="previa-texto"></pre><p class="dica">Nesta demonstração o pedido não é enviado. No site de verdade, este botão abre o WhatsApp do negócio com a mensagem pronta.</p></div><footer><button type="button" class="enviar" data-copiar>Copiar mensagem</button></footer></div></dialog>
+<script id="dados" type="application/json">{"tipo": "catalogo", "nome": "Ateliê Margarida", "whatsapp": "", "demo": true, "fuso": "America/Sao_Paulo", "horarios": {"seg": [[600, 1140]], "ter": [[600, 1140]], "qua": [[600, 1140]], "qui": [[600, 1140]], "sex": [[600, 1140]], "sab": [[600, 960]], "dom": []}, "textos": {"adicionar": "Adicionar", "adicionado": "Na sacola ✓", "escolhido": "Escolhido", "ver": "Ver sacola", "unid": "item", "unid_pl": "itens", "na_sacola": "na sacola", "titulo_sacola": "Sua sacola", "vazio": "Sua sacola está vazia.", "enviar": "Enviar pedido no WhatsApp", "abertura": "Olá! Quero fazer este pedido pelo catálogo:", "assinatura": "(pedido feito pelo catálogo digital)", "fechado_aviso": "Estamos fechados agora e respondemos assim que abrirmos.", "rotulo": "o tamanho", "rotulo_grupo": "Tamanho", "chamada_mesa": "Veja o catálogo e peça pelo WhatsApp", "resumo": "Catálogo", "o_que": "o nosso catálogo"}, "itens": {"c0i0": {"nome": "Vestido Midi Vinho", "preco": 189.9, "rotulo": "o tamanho", "opcoes": [{"nome": "P", "preco": null}, {"nome": "M", "preco": null}, {"nome": "G", "preco": null}], "duracao": null, "esgotado": false}, "c1i0": {"nome": "Blusa de Alça Off-white", "preco": 99.9, "rotulo": "o tamanho", "opcoes": [{"nome": "PP", "preco": null}, {"nome": "P", "preco": null}, {"nome": "M", "preco": null}, {"nome": "G", "preco": null}], "duracao": null, "esgotado": false}, "c1i1": {"nome": "Camisa de Linho Azul", "preco": 149.9, "rotulo": "o tamanho", "opcoes": [{"nome": "P", "preco": null}, {"nome": "M", "preco": null}, {"nome": "G", "preco": null}, {"nome": "GG", "preco": null}], "duracao": null, "esgotado": false}, "c2i0": {"nome": "Calça Pantalona Preta", "preco": 159.9, "rotulo": "o tamanho", "opcoes": [{"nome": "36", "preco": null}, {"nome": "38", "preco": null}, {"nome": "40", "preco": null}, {"nome": "42", "preco": null}, {"nome": "44", "preco": null}], "duracao": null, "esgotado": false}, "c2i1": {"nome": "Saia Plissada Oliva", "preco": 129.9, "rotulo": "o tamanho", "opcoes": [{"nome": "P", "preco": null}, {"nome": "M", "preco": null}, {"nome": "G", "preco": null}], "duracao": null, "esgotado": false}, "c3i0": {"nome": "Bolsa de Palha", "preco": 129.9, "rotulo": "o tamanho", "opcoes": null, "duracao": null, "esgotado": false}}, "pedido": {"entregas": [{"nome": "Retirada na loja", "taxa": 0.0, "endereco": false}, {"nome": "Motoboy na Zona Norte", "taxa": 15.0, "endereco": true}, {"nome": "Correios", "taxa": null, "endereco": true}], "pagamentos": ["Pix", "Cartão de crédito em até 3x", "Dinheiro"], "minimo": null}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('dados').textContent);
+const T = D.textos;
+const ITENS = D.itens;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const SERV = D.tipo === 'servicos';
+const sacola = new Map();
+const dlg = $('#sacola');
+const dlgPrevia = $('#previa');
+
+function precoDe(id, op) {
+  const it = ITENS[id];
+  const o = op != null && it.opcoes ? it.opcoes[op] : null;
+  return o && o.preco != null ? o.preco : it.preco;
+}
+function nomeDe(id, op) {
+  const it = ITENS[id];
+  return op != null && it.opcoes ? it.nome + ' (' + it.opcoes[op].nome + ')' : it.nome;
+}
+function qtdDe(id) {
+  let n = 0;
+  sacola.forEach(l => { if (l.id === id) n += l.qtd; });
+  return n;
+}
+function resumo() {
+  let itens = 0, sub = 0, min = 0;
+  sacola.forEach(l => {
+    itens += l.qtd;
+    sub += l.qtd * precoDe(l.id, l.op);
+    min += l.qtd * (ITENS[l.id].duracao || 0);
+  });
+  return {itens: itens, sub: Math.round(sub * 100) / 100, min: min};
+}
+function duracao(m) {
+  if (!m) return '';
+  const h = Math.floor(m / 60), r = m % 60;
+  return h ? h + 'h' + (r ? String(r).padStart(2, '0') : '') : r + ' min';
+}
+function mudar(id, op, d) {
+  const k = id + '|' + (op == null ? '' : op);
+  const l = sacola.get(k) || {id: id, op: op, qtd: 0};
+  l.qtd = SERV ? Math.min(1, l.qtd + d) : l.qtd + d;
+  if (l.qtd <= 0) sacola.delete(k); else sacola.set(k, l);
+  atualizar();
+}
+
+function desenharAcao(card) {
+  const id = card.dataset.id, it = ITENS[id], box = $('[data-acao]', card);
+  if (!box) return;
+  if (it.esgotado) { box.innerHTML = '<span class="esgotado">Esgotado</span>'; return; }
+  const n = qtdDe(id);
+  if (it.opcoes && it.opcoes.length) {
+    if (!box.dataset.pronto) {
+      box.innerHTML = '<button type="button" class="add" data-add>' + esc(T.adicionar) + '</button><span class="dica" data-dica aria-live="polite"></span>';
+      box.dataset.pronto = '1';
+    }
+    const dica = $('[data-dica]', box);
+    dica.classList.remove('erro');
+    dica.textContent = n ? n + ' ' + T.na_sacola : '';
+    return;
+  }
+  if (SERV) {
+    box.innerHTML = n
+      ? '<button type="button" class="add ok" data-menos aria-pressed="true">✓ ' + esc(T.escolhido) + '</button>'
+      : '<button type="button" class="add" data-mais aria-pressed="false">' + esc(T.adicionar) + '</button>';
+    return;
+  }
+  box.innerHTML = n
+    ? '<span class="stepper"><button type="button" data-menos aria-label="Tirar um">−</button><output aria-live="polite">' + n + '</output><button type="button" data-mais aria-label="Pôr mais um">+</button></span>'
+    : '<button type="button" class="add" data-mais>' + esc(T.adicionar) + '</button>';
+}
+
+function escolherOpcao(card, i) {
+  $$('.op', card).forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.op) === i)));
+  card.dataset.op = String(i);
+  const p = $('[data-preco]', card);
+  if (p) p.textContent = brl(precoDe(card.dataset.id, i));
+  const dica = $('[data-dica]', card);
+  if (dica) dica.classList.remove('erro');
+}
+function adicionarComOpcao(card, btn) {
+  const id = card.dataset.id, it = ITENS[id];
+  if (!card.dataset.op) {
+    const dica = $('[data-dica]', card);
+    dica.textContent = 'Escolha ' + it.rotulo;
+    dica.classList.add('erro');
+    const primeiro = $('.op:not(:disabled)', card);
+    if (primeiro) primeiro.focus();
+    return;
+  }
+  mudar(id, Number(card.dataset.op), 1);
+  btn.classList.add('ok');
+  btn.textContent = T.adicionado;
+  setTimeout(() => { btn.classList.remove('ok'); btn.textContent = T.adicionar; }, 1200);
+}
+
+function atualizar() {
+  $$('[data-id]').forEach(desenharAcao);
+  const r = resumo();
+  $('#barra').classList.toggle('on', r.itens > 0);
+  $('#barra-n').textContent = T.ver + ' · ' + r.itens + ' ' + (r.itens > 1 ? T.unid_pl : T.unid);
+  $('#barra-t').textContent = brl(r.sub);
+  if (dlg.open) desenharSacola();
+}
+
+function entregaSel() {
+  if (SERV || !D.pedido.entregas.length) return null;
+  const marcado = $('input[name=entrega]:checked');
+  return D.pedido.entregas[marcado ? Number(marcado.value) : 0];
+}
+function valor(sel) {
+  const el = $(sel);
+  return el && !el.closest('[hidden]') ? el.value.trim() : '';
+}
+function abaixoDoMinimo() {
+  const r = resumo();
+  return !SERV && D.pedido.minimo && r.sub < D.pedido.minimo;
+}
+
+function desenharSacola() {
+  const box = $('#linhas');
+  if (!sacola.size) {
+    box.innerHTML = '<p class="vazio">' + esc(T.vazio) + '</p>';
+  } else {
+    let h = '';
+    sacola.forEach((l, k) => {
+      const dur = SERV && ITENS[l.id].duracao ? ' <small>· ' + duracao(ITENS[l.id].duracao) + '</small>' : '';
+      h += '<div class="linha-s"><div class="nome">' + esc(nomeDe(l.id, l.op)) + dur + '</div><div class="valor">' + brl(precoDe(l.id, l.op) * l.qtd) + '</div>';
+      h += SERV
+        ? '<button type="button" class="remover" data-k="' + esc(k) + '" data-linha="-1">Remover</button>'
+        : '<span class="stepper"><button type="button" data-k="' + esc(k) + '" data-linha="-1" aria-label="Tirar um">−</button><output>' + l.qtd + '</output><button type="button" data-k="' + esc(k) + '" data-linha="1" aria-label="Pôr mais um">+</button></span>';
+      h += '</div>';
+    });
+    box.innerHTML = h;
+  }
+  desenharTotais();
+}
+
+function desenharTotais() {
+  const r = resumo(), ent = entregaSel();
+  let h = '';
+  if (SERV) {
+    h += '<div class="total"><span>Total estimado</span><span>' + brl(r.sub) + '</span></div>';
+    if (r.min) h += '<div><span>Duração aproximada</span><span>' + duracao(r.min) + '</span></div>';
+  } else {
+    h += '<div><span>Subtotal</span><span>' + brl(r.sub) + '</span></div>';
+    if (ent) h += '<div><span>' + esc(ent.nome) + '</span><span>' + (ent.taxa == null ? 'a combinar' : ent.taxa ? brl(ent.taxa) : 'grátis') + '</span></div>';
+    const total = r.sub + (ent && ent.taxa ? ent.taxa : 0);
+    h += '<div class="total"><span>Total</span><span>' + brl(total) + (ent && ent.taxa == null ? ' + entrega' : '') + '</span></div>';
+  }
+  $('#totais').innerHTML = h;
+  const campoEnd = $('#campo-endereco');
+  if (campoEnd) campoEnd.hidden = !(ent && ent.endereco);
+  const pag = $('#f-pagamento'), campoTroco = $('#campo-troco');
+  if (pag && campoTroco) campoTroco.hidden = !/dinheiro/i.test(pag.value);
+  const avisos = [];
+  if (abaixoDoMinimo() && r.itens) avisos.push('Pedido mínimo de ' + brl(D.pedido.minimo) + ': faltam ' + brl(D.pedido.minimo - r.sub) + '.');
+  const st = estado();
+  if (st && !st.aberto) avisos.push(T.fechado_aviso + (st.abre ? ' Abrimos ' + st.abre + '.' : ''));
+  $('#aviso').textContent = avisos.join(' ');
+  atualizarLink();
+}
+
+function mensagem() {
+  const r = resumo(), ent = entregaSel(), L = [T.abertura, ''];
+  sacola.forEach(l => {
+    L.push((SERV ? '- ' : l.qtd + 'x ') + nomeDe(l.id, l.op) + ' — ' + brl(precoDe(l.id, l.op) * l.qtd));
+  });
+  L.push('');
+  if (SERV) {
+    L.push('*Total estimado: ' + brl(r.sub) + '*' + (r.min ? ' (' + duracao(r.min) + ')' : ''));
+    L.push('', 'Nome: ' + valor('#f-nome'), 'Dia e horário: ' + valor('#f-quando'));
+  } else {
+    L.push('Subtotal: ' + brl(r.sub));
+    if (ent) L.push(ent.nome + ': ' + (ent.taxa == null ? 'a combinar' : ent.taxa ? brl(ent.taxa) : 'grátis'));
+    L.push('*Total: ' + brl(r.sub + (ent && ent.taxa ? ent.taxa : 0)) + (ent && ent.taxa == null ? ' + entrega' : '') + '*');
+    L.push('', 'Nome: ' + valor('#f-nome'));
+    if (ent && ent.endereco) L.push('Endereço: ' + valor('#f-endereco'));
+    const pag = valor('#f-pagamento');
+    if (pag) L.push('Pagamento: ' + pag + (/dinheiro/i.test(pag) && valor('#f-troco') ? ' (troco para ' + valor('#f-troco') + ')' : ''));
+  }
+  const obs = valor('#f-obs');
+  if (obs) L.push('Obs.: ' + obs);
+  L.push('', T.assinatura);
+  return L.join('\n');
+}
+
+function atualizarLink() {
+  const a = $('#enviar');
+  const bloqueado = !sacola.size || abaixoDoMinimo();
+  a.setAttribute('aria-disabled', String(Boolean(bloqueado)));
+  a.href = D.whatsapp ? 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(mensagem()) : '#';
+}
+
+function camposInvalidos() {
+  const obrig = ['#f-nome', '#f-endereco', '#f-quando', '#f-pagamento'];
+  const ruins = [];
+  obrig.forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    const visivel = !el.closest('[hidden]');
+    const ruim = visivel && !el.value.trim();
+    el.setAttribute('aria-invalid', String(ruim));
+    if (ruim) ruins.push(el);
+  });
+  return ruins;
+}
+
+function mostrarPrevia(texto) {
+  $('#previa-texto').textContent = texto;
+  dlgPrevia.showModal();
+}
+
+const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+const NOMES = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+function agora() {
+  try {
+    const f = new Intl.DateTimeFormat('en-GB', {timeZone: D.fuso, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+    const p = {};
+    f.formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return {dia: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday), min: Number(p.hour) % 24 * 60 + Number(p.minute)};
+  } catch (e) {
+    const d = new Date();
+    return {dia: (d.getDay() + 6) % 7, min: d.getHours() * 60 + d.getMinutes()};
+  }
+}
+function estado() {
+  if (!D.horarios) return null;
+  const a = agora();
+  const H = d => D.horarios[DIAS[((d % 7) + 7) % 7]] || [];
+  for (const [i, f] of H(a.dia)) {
+    const fim = f <= i ? f + 1440 : f;
+    if (a.min >= i && a.min < fim) return {aberto: true, ate: hhmm(f)};
+  }
+  for (const [i, f] of H(a.dia - 1)) {
+    if (f <= i && a.min < f) return {aberto: true, ate: hhmm(f)};
+  }
+  for (let k = 0; k < 8; k++) {
+    for (const [i] of H(a.dia + k)) {
+      if (k === 0 && i <= a.min) continue;
+      const quando = k === 0 ? 'hoje' : k === 1 ? 'amanhã' : NOMES[(a.dia + k) % 7];
+      return {aberto: false, abre: quando + ' às ' + hhmm(i)};
+    }
+  }
+  return {aberto: false};
+}
+function mostrarStatus() {
+  const st = estado(), el = $('#status');
+  if (!st || !el) return;
+  el.classList.toggle('fechado', !st.aberto);
+  el.innerHTML = '<i></i>' + (st.aberto ? 'Aberto agora · até ' + st.ate : 'Fechado' + (st.abre ? ' · abre ' + st.abre : ''));
+  const hoje = $('tr[data-dia="' + DIAS[agora().dia] + '"]');
+  if (hoje) hoje.classList.add('hoje');
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button');
+  if (!t) return;
+  const card = t.closest('[data-id]');
+  if (t.matches('.op') && card) { escolherOpcao(card, Number(t.dataset.op)); return; }
+  if (t.matches('[data-add]') && card) { adicionarComOpcao(card, t); return; }
+  if ((t.matches('[data-mais]') || t.matches('[data-menos]')) && card) {
+    const mais = t.matches('[data-mais]');
+    mudar(card.dataset.id, null, mais ? 1 : -1);
+    const alvo = $(mais ? '[data-mais]' : '[data-menos]', card) || $('[data-mais]', card) || $('[data-menos]', card);
+    if (alvo) alvo.focus();
+    return;
+  }
+  if (t.dataset.linha) {
+    const l = sacola.get(t.dataset.k);
+    if (l) mudar(l.id, l.op, Number(t.dataset.linha));
+    return;
+  }
+  if (t.matches('[data-fechar]')) { const d = t.closest('dialog'); if (d) d.close(); return; }
+  if (t.matches('[data-copiar]')) {
+    const ok = () => { t.textContent = 'Copiado'; setTimeout(() => { t.textContent = 'Copiar mensagem'; }, 1500); };
+    try { navigator.clipboard.writeText($('#previa-texto').textContent).then(ok, () => {}); } catch (e) { /* sem área de transferência */ }
+  }
+});
+
+$('#barra button').addEventListener('click', () => { desenharSacola(); dlg.showModal(); });
+[dlg, dlgPrevia].forEach(d => d.addEventListener('click', ev => { if (ev.target === d) d.close(); }));
+const form = $('#form');
+form.addEventListener('input', desenharTotais);
+form.addEventListener('change', desenharTotais);
+form.addEventListener('submit', ev => ev.preventDefault());
+
+$('#enviar').addEventListener('click', ev => {
+  atualizarLink();
+  if (!sacola.size || abaixoDoMinimo()) { ev.preventDefault(); return; }
+  const ruins = camposInvalidos();
+  if (ruins.length) { ev.preventDefault(); ruins[0].focus(); return; }
+  if (D.demo || !D.whatsapp) { ev.preventDefault(); mostrarPrevia(mensagem()); }
+});
+
+const busca = $('#busca');
+if (busca) {
+  busca.addEventListener('input', () => {
+    const q = norm(busca.value.trim());
+    let total = 0;
+    $$('.secao').forEach(sec => {
+      let n = 0;
+      $$('[data-id]', sec).forEach(c => {
+        const ok = !q || c.dataset.busca.indexOf(q) >= 0;
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      sec.hidden = n === 0;
+      total += n;
+    });
+    $('#nada').classList.toggle('on', total === 0);
+  });
+}
+
+const nav = $('.cats nav');
+const links = $$('.cats nav a');
+if (nav && links.length && 'IntersectionObserver' in window) {
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id));
+      const ativo = links.find(a => a.classList.contains('ativo'));
+      if (ativo) nav.scrollTo({left: ativo.offsetLeft - nav.offsetLeft - 16, behavior: 'smooth'});
+    });
+  }, {rootMargin: '-25% 0px -65% 0px'});
+  $$('.secao').forEach(s => observador.observe(s));
+}
+
+mostrarStatus();
+atualizar();
+}
+</script>
+</body>
+</html>
